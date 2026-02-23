@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hatshaya Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="script.js"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: black;
+            color: white;
+            margin: 0;
+        }
+
+        .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .purple-gradient {
+            background: linear-gradient(90deg, #A855F7 0%, #7E22CE 100%);
+        }
+
+        #nav-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: black;
+            z-index: 100;
+            flex-direction: column;
+            align-items: center;
+            overflow-y: auto;
+            padding-top: 60px;
+            padding-bottom: 40px;
+        }
+
+        #nav-overlay.active {
+            display: flex;
+        }
+
+        .nav-item {
+            width: 100%;
+            text-align: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #222;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .nav-item:hover {
+            color: #A855F7;
+            background-color: #0a0a0a;
+        }
+
+        .close-btn {
+            position: sticky;
+            top: 20px;
+            align-self: flex-end;
+            margin-right: 30px;
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 101;
+        }
+
+        .validation-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            /* Important: keeps the zoomed image inside the rounded corners */
+            border: 1px solid #333;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            /* In case you wrapped it in an <a> tag */
+        }
+
+        /* Card lifts up on hover */
+        .validation-card:hover {
+            transform: translateY(-10px);
+            border-color: #A855F7;
+            box-shadow: 0 10px 30px rgba(168, 85, 247, 0.3);
+        }
+
+        .validation-top {
+            background: white;
+            height: 220px;
+            width: 100%;
+            overflow: hidden;
+            /* Clips the image when it zooms */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .validation-top img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            /* Makes the zoom smooth */
+        }
+
+        /* The Image Zoom Effect */
+        .validation-card:hover .validation-top img {
+            transform: scale(1.1);
+            /* Zooms the image in by 10% */
+        }
+
+        .validation-bottom {
+            background: black;
+            padding: 20px;
+            flex-grow: 1;
+            text-align: center;
+            border-top: 1px solid #222;
+            z-index: 10;
+            /* Ensures text stays above any image overlap */
+        }
+
+        /* Unique CSS for the Project Section */
+        .project-card-link {
+            text-decoration: none;
+            display: block;
+        }
+
+        .project-container {
+            background: #0a0a0a;
+            /* Darker background for the project card */
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid #222;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            height: 100%;
+        }
+
+        /* Hover Effect: Lift, Glow, and Border Color Change */
+        .project-card-link:hover .project-container {
+            transform: translateY(-12px);
+            border-color: #A855F7;
+            box-shadow: 0 15px 35px rgba(168, 85, 247, 0.25);
+        }
+
+        .project-image-wrapper {
+            height: 220px;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .project-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        /* Smooth Zoom on Hover */
+        .project-card-link:hover .project-image-wrapper img {
+            transform: scale(1.1);
+        }
+
+        /* Overlay that appears on hover */
+        .project-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(168, 85, 247, 0.2);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .project-card-link:hover .project-overlay {
+            opacity: 1;
+        }
+
+        .project-info {
+            padding: 25px;
+            text-align: center;
+            background: black;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* ===============================
+   MOODBOARD – BALANCED SPREAD
+   ============================== */
+
+        #beyond-design {
+            position: relative;
+            padding-top: 80px;
+            /* Keeps the footer far away */
+            padding-bottom: 350px;
+            background: #000;
+            overflow: hidden;
+            /* Prevents horizontal scrollbars if they spread too wide */
+        }
+
+        .moodboard-container {
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+            /* Constrained width */
+            height: 400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .mood-item {
+            position: absolute;
+            width: 140px;
+            /* Slightly smaller for better fit */
+            top: 50%;
+            left: 50%;
+            opacity: 0;
+            border-radius: 12px;
+            background: #111;
+
+            /* Start: Stacked centered and straight */
+            transform: translate(-50%, -50%) scale(0.4);
+            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 0.8s ease-out;
+        }
+
+        /* Center Image - Middle Layer */
+        .mood-center {
+            width: 240px;
+            height: 320px;
+            z-index: 50;
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+            border: 3px solid #A855F7;
+        }
+
+        /* ===============================
+   THE CONTROLLED EXPLOSION
+   =============================== */
+
+        /* Left Side - Card 1 (BEHIND Center) */
+        .m-1 {
+            z-index: 10;
+        }
+
+        .active .m-1 {
+            opacity: 1;
+            /* Changed from -320px to -400px to move further LEFT */
+            transform: translate(-400px, -200px) scale(1);
+        }
+
+        /* Left Side - Card 2 (FRONT) */
+        .m-2 {
+            z-index: 60;
+        }
+
+        .active .m-2 {
+            opacity: 1;
+            /* Changed from -350px to -450px to move further LEFT */
+            transform: translate(-450px, 10px) scale(1);
+        }
+
+        /* Left Side - Card 3 (FRONT) */
+        .m-3 {
+            z-index: 60;
+        }
+
+        .active .m-3 {
+            opacity: 1;
+            /* Changed from -260px to -340px to move further LEFT */
+            transform: translate(-340px, 220px) scale(1);
+        }
+
+        /* Right Side - Card 1 (Move further RIGHT) */
+        .m-4 {
+            z-index: 60;
+        }
+
+        .active .m-4 {
+            opacity: 1;
+            /* Changed X from 180px to 280px to push it RIGHT */
+            transform: translate(220px, -230px) scale(1);
+        }
+
+        /* Right Side - Card 2 (STAYS SAME) */
+        .m-5 {
+            z-index: 60;
+        }
+
+        .active .m-5 {
+            opacity: 1;
+            transform: translate(250px, -10px) scale(1);
+        }
+
+        /* Right Side - Card 3 (Move to BOTTOM) */
+        .m-6 {
+            z-index: 60;
+        }
+
+        .active .m-6 {
+            opacity: 1;
+            /* Changed Y from 160px to 220px to match the left side's height */
+            transform: translate(150px, 220px) scale(1);
+        }
+
+        /* MOBILE FIX: Essential for small screens */
+        @media (max-width: 768px) {
+            #beyond-design {
+                padding-bottom: 250px;
+            }
+
+            .mood-item {
+                width: 85px;
+            }
+
+            .mood-center {
+                width: 160px;
+                height: 220px;
+            }
+
+            /* Mobile adjustments within your @media (max-width: 768px) */
+            .active .m-1 {
+                /* From -120px to -150px */
+                transform: translate(-150px, -170px) scale(1);
+            }
+
+            .active .m-2 {
+                /* From -130px to -170px */
+                transform: translate(-180px, -50px) scale(1);
+            }
+
+            .active .m-3 {
+                /* From -100px to -140px */
+                transform: translate(-140px, 60px) scale(1);
+            }
+
+            .active .m-4 {
+                transform: translate(30px, -190px) scale(1);
+            }
+
+            .active .m-5 {
+                transform: translate(70px, -70px) scale(1);
+            }
+
+            .active .m-6 {
+                transform: translate(30px, 80px) scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="nav-overlay">
+        <div onclick="toggleMenu()" class="close-btn">&times;</div>
+        <a href="#home" class="nav-item" onclick="toggleMenu()">Home</a>
+        <a href="#about" class="nav-item" onclick="toggleMenu()">About Me</a>
+        <a href="#skills" class="nav-item" onclick="toggleMenu()">Skills</a>
+        <a href="#beyond-design" class="nav-item" onclick="toggleMenu()">Beyond Myself</a>
+        <a href="#projects" class="nav-item" onclick="toggleMenu()">Projects</a>
+        <a href="#certifications" class="nav-item" onclick="toggleMenu()">Certifications</a>
+    </div>
+
+    <nav class="p-6 flex justify-between items-center max-w-6xl mx-auto">
+        <div class="text-lg font-semibold">Portfolio</div>
+        <div onclick="toggleMenu()"
+            class="w-10 h-10 bg-purple-600 rounded-full flex flex-col items-center justify-center cursor-pointer gap-1">
+            <span class="block w-5 h-0.5 bg-white"></span>
+            <span class="block w-5 h-0.5 bg-white"></span>
+        </div>
+    </nav>
+
+    <section id="home" class="py-20 text-center px-4">
+        <h1 class="text-4xl md:text-6xl serif mb-4">Every <span class="text-purple-500 italic">Person</span> has a
+            story, here's mine!</h1>
+    </section>
+
+    <section id="about" class="py-20 bg-black text-center px-4">
+        <p class="text-purple-400 font-medium mb-2 serif italic">I'm</p>
+        <h2 class="text-4xl md:text-6xl serif mb-4">Hatshaya</h2>
+        <p class="text-purple-400 text-xl mb-6 serif">Product Specialist</p>
+        <p class="max-w-2xl mx-auto text-zinc-300 leading-relaxed mb-10 text-lg">
+            "I craft intuitive and visually engaging digital experiences, blending UX/UI design with strategic digital
+            marketing. By harmonizing user-centric interfaces and targeted campaigns, I help brands enhance engagement,
+            drive conversions, and create meaningful connections across digital platforms.".
+        </p>
+
+        <div class="flex flex-col items-center gap-8">
+            <a href="HATSHAYA RESUME..docx" download="HATSHAYA" class="inline-block">
+                <button
+                    class="purple-gradient px-8 py-3 rounded-full font-semibold flex items-center gap-3 hover:opacity-90 transition">
+                    Download CV
+                    <span
+                        class="bg-white text-purple-600 rounded-full w-6 h-6 flex items-center justify-center text-xs">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+                </button>
+            </a>
+
+            <div class="flex items-center gap-6 text-xl text-zinc-400">
+                <a href="https://www.linkedin.com/in/hatshaya-r-179352385?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                    class="hover:text-white transition"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="https://www.instagram.com/fuzzie__2004?igsh=dWtobmpiOTNuMHp6"
+                    class="hover:text-white transition"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://wa.me/919342905307" class="hover:text-white transition"><i
+                        class="fa-brands fa-whatsapp"></i></a>
+                <a href="mailto:hatshyar@gmail.com" class="hover:text-white transition"><i
+                        class="fa-solid fa-envelope"></i></a>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="skills" class="py-20 px-6 max-w-6xl mx-auto text-center border-t border-zinc-900">
+        <h2 class="text-3xl serif text-center text-purple-400 mb-2">What Powers Me</h2>
+        <p class="text-zinc-300 text-center mb-12 text-lg italic serif">A snapshot of the skills and tools I use to
+            build seamless,
+            scalable and user-friendly digital experiences.</p>
+
+        <div class="space-y-16">
+            <div>
+                <h3 class="text-xl font-bold mb-8 italic serif text-purple-300">Digital Marketing & Design Skills</h3>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <span class="skill-pill-active">Search Engine Optimization,</span>
+                    <span class="skill-pill-outline">Social Media Marketing,</span>
+                    <span class="skill-pill-outline">Meta Ads,</span>
+                    <span class="skill-pill-outline">Google Ads,</span>
+                    <span class="skill-pill-outline">Figma Mobile</span>
+            
+                </div>
+                <br>
+                <h3 class="text-sm uppercase tracking-widest text-zinc-500 mb-4">Content & Strategy</h3>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <span class="skill-pill-outline">Content Planning,</span>
+                    <span class="skill-pill-outline">Ad Performance Analysis</span>
+                </div>
+            </div>
+
+            <div>
+                <h2 class="text-xl font-bold mb-8 italic serif text-purple-300">Tools I Use</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                    <div>
+                        <h4 class="text-sm uppercase tracking-widest text-zinc-500 mb-4">Design & Social</h4>
+                        <div class="flex flex-wrap justify-center gap-3">
+                            <span class="skill-pill-outline">Canva,</span>
+                            <span class="skill-pill-outline">Hashtagify,</span>
+                            <span class="skill-pill-outline">Google Analytics,</span>
+                            <span class="skill-pill-outline">Capcut,</span>
+
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="text-sm uppercase tracking-widest text-zinc-500 mb-4">SEO & Growth</h4>
+                        <div class="flex flex-wrap justify-center gap-3">
+                            <span class="skill-pill-outline">Google Search Console,</span>
+                            <span class="skill-pill-outline">Google Keyword Planner,</span>
+                            <span class="skill-pill-outline">Screming Frog SEO Spider,</span>
+                            <span class="skill-pill-outline">SEMrush,Ahrefs</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="text-sm uppercase tracking-widest text-zinc-500 mb-4">Ads & Strategy</h4>
+                        <div class="flex flex-wrap justify-center gap-3">
+                            <span class="skill-pill-outline">Google Analytics,</span>
+                            <span class="skill-pill-outline">Meta Ads Manager</span>
+                            <span class="skill-pill-outline">Google Ads Manager,</span>
+                            <span class="skill-pill-outline">Meta Pixels,</span>
+                            <span class="skill-pill-outline">Ad Library,</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--Projects-->
+    <section id="projects" class="py-20 px-6 max-w-6xl mx-auto">
+        <h2 class="text-3xl serif text-center text-purple-400 mb-2">What I've Built</h2>
+        <p class="text-zinc-300 text-center mb-12 text-lg italic seri">Every project is a chapter in my design journey.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+
+            <a href="https://dilli-leads.netlify.app/" target="_blank" class="project-card-link">
+                <div class="project-container">
+                    <div class="project-image-wrapper">
+                        <img src="project1.jpeg" alt="Project One">
+                        <div class="project-overlay">
+                            <span class="bg-white text-black px-4 py-2 rounded-full text-xs font-bold">VIEW
+                                PROJECT</span>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <p class="text-[10px] uppercase tracking-widest text-zinc-500 mb-2">Search Engine Optimization
+                        </p>
+                        <h4 class="text-purple-400 font-medium mb-2 serif">Digital Marketing Agency</h4>
+                        <p class="text-xs text-zinc-400 leading-relaxed">Looking for a low cost digital marketing agency
+                            in Chennai? We provide SEO, PPC & online marketing services in Anna Nagar.</p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="https://dilli-poster.netlify.app/" target="_blank" class="project-card-link">
+                <div class="project-container">
+                    <div class="project-image-wrapper">
+                        <img src="project5.jpg" alt="Project Two">
+                        <div class="project-overlay">
+                            <span class="bg-white text-black px-4 py-2 rounded-full text-xs font-bold">VIEW
+                                PROJECT</span>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <p class="text-[10px] uppercase tracking-widest text-zinc-500 mb-2">POSTER'S</p>
+                        <h4 class="text-purple-400 font-medium mb-2 serif">Thought full Poster Design</h4>
+                        <p class="text-xs text-zinc-400 leading-relaxed">This poster make me to get real experience in designing.</p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="https://ssm-case-study.netlify.app/" target="_blank" class="project-card-link">
+                <div class="project-container">
+                    <div class="project-image-wrapper">
+                        <img src="project2.png" alt="Project Two">
+                        <div class="project-overlay">
+                            <span class="bg-white text-black px-4 py-2 rounded-full text-xs font-bold">VIEW
+                                PROJECT</span>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <p class="text-[10px] uppercase tracking-widest text-zinc-500 mb-2">Social Media Marketing</p>
+                        <h4 class="text-purple-400 font-medium mb-2 serif">Social Media Audit</h4>
+                        <p class="text-xs text-zinc-400 leading-relaxed">This project Analysis and improve a local
+                            coffee shop's instagram presence.</p>
+                    </div>
+                </div>
+            </a>
+
+        </div>
+    </section>
+    <!--Projects end-->
+
+    <!--Certicate-->
+    <section id="certifications" class="py-20 px-6 max-w-6xl mx-auto">
+        <h2 class="text-3xl serif text-center text-purple-400 mb-2">What Validated Me</h2>
+        <p class="text-zinc-300 text-center mb-12 text-lg italic serif">Things I did when the 'what if I learned this'
+            kicked in.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+            <div class="validation-card">
+                <div class="validation-top">
+                    <img src="p1.jpeg" alt="Digital Marketing">
+                </div>
+                <div class="validation-bottom">
+                    <h4 class="text-purple-400 font-medium mb-2 serif">Reliance Foundation - Digital Marketing</h4>
+                    <p class="text-xs text-zinc-400 leading-relaxed">CCompleted Fundamentals of Digital Marketing in a
+                        course in the certification</p>
+                </div>
+            </div>
+
+            <div class="validation-card">
+                <div class="validation-top">
+                    <img src="p2.jpeg" alt="Social Media Marketing">
+                </div>
+                <div class="validation-bottom">
+                    <h4 class="text-purple-400 font-medium mb-2 serif">Hubspot Academy - Social Media Marketing</h4>
+                    <p class="text-xs text-zinc-400 leading-relaxed">Completed Fundamentals of Social Media Marketing in
+                        a course in the certification</p>
+                </div>
+            </div>
+
+            <div class="validation-card">
+                <div class="validation-top">
+                    <img src="p3.jpeg" alt="Technical SEO">
+                </div>
+                <div class="validation-bottom">
+                    <h4 class="text-purple-400 font-medium mb-2 serif">SEMrush Academy - Technical SEO</h4>
+                    <p class="text-xs text-zinc-400 leading-relaxed">Completed Technical SEO course in SEMrush Academy
+                        Certification </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <!--Certicate end-->
+
+
+    <!--Magic code -->
+
+    <section id="beyond-design" class="py-20 border-t border-zinc-900 overflow-hidden">
+        <div class="text-center mb-10">
+            <h2 class="text-3xl serif text-purple-400">Beyond Limits</h2>
+            <p class="text-zinc-500 italic serif text-sm">I Build. I Market. I Code.</p>
+        </div>
+
+        <div id="moodboard-trigger" class="moodboard-container">
+            <div class="mood-item mood-center">
+                <img src="hatshaya.jpeg" class="w-full h-full object-cover rounded-lg">
+            </div>
+
+            <div class="mood-item m-1 animate-float"><img src="Dilli_poster.png" class="rounded-lg"></div>
+            <div class="mood-item m-2 animate-float"><img src="d1.png" class="rounded-lg"></div>
+            <div class="mood-item m-3 animate-float"><img src="c1.png" class="rounded-lg"></div>
+            <div class="mood-item m-4 animate-float"><img src="dd.png" class="rounded-lg"></div>
+            <div class="mood-item m-6 animate-float"><img src="card3.jpg" class="rounded-lg"></div>
+            <div class="mood-item m-5 animate-float"><img src="d2.png" class="rounded-lg"></div>
+        </div>
+    </section>
+
+    <!-- end magic-->
+    <footer class="py-16 border-t border-zinc-900 px-6 bg-black">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-start gap-12">
+            <div>
+                <h3 class="text-2xl font-bold serif">HATSHAYA</h3>
+                <p class="text-zinc-500 text-sm mt-1">Digital Marketer
+                </p>
+                <p class="text-zinc-600 text-xs mt-4 flex items-center gap-2">
+                    <i class="fa-solid fa-location-dot"></i> Chennai, Tamil Nadu, India
+                </p>
+                <p class="mt-8 text-sm font-medium">Follow my works and feel free to connect !</p>
+                <br>
+                <div class="flex items-center gap-6 text-xl text-zinc-400">
+                    <a href="https://www.linkedin.com/in/hatshaya-r-179352385?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                        class="hover:text-white transition"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://www.instagram.com/fuzzie__2004?igsh=dWtobmpiOTNuMHp6"
+                        class="hover:text-white transition"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://wa.me/919342905307" class="hover:text-white transition"><i
+                            class="fa-brands fa-whatsapp"></i></a>
+                    <a href="mailto:hatshyar@gmail.com" class="hover:text-white transition"><i
+                            class="fa-solid fa-envelope"></i></a>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-x-16 gap-y-4 text-sm text-zinc-400">
+                <a href="#home" class="hover:text-purple-400 transition">Home</a>
+                <a href="#skills" class="hover:text-purple-400 transition">Skills</a>
+                <a href="#about" class="hover:text-purple-400 transition">About Me</a>
+                <a href="#beyond-design" class="hover:text-purple-400 transition">Beyond Myself</a>
+                <a href="#projects" class="hover:text-purple-400 transition">Projects</a>
+                <a href="#certifications" class="hover:text-purple-400 transition">Certifications</a>
+            </div>
+        </div>
+        <div class="text-center text-[10px] text-zinc-700 mt-16">
+            © 2026 Hatshaya | All Rights Reserved
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('nav-overlay');
+            menu.classList.toggle('active');
+            document.body.style.overflow = menu.classList.contains('active') ? 'hidden' : 'auto';
+        }
+    </script>
+</body>
+
+</html>
